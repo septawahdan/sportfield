@@ -1,2 +1,4 @@
 *
 !.gitignore
+!sport-fields/
+!sport-fields/**
