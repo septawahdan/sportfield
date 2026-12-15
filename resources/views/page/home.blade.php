@@ -331,8 +331,10 @@
             <div class="field-card">
 
                 @if($field->gambar)
-                    <img src="{{ asset('storage/' . $field->gambar) }}"
-                         alt="{{ $field->nama_lapangan }}">
+                    <img
+                        src="{{ route('field.image', ['filename' => basename($field->gambar)]) }}"
+                        alt="{{ $field->nama_lapangan }}"
+                    >
                 @else
                     <div class="field-no-image">⚽</div>
                 @endif

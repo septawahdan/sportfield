@@ -151,8 +151,10 @@
 
                         <td>
                             @if($field->gambar)
-                                <img src="{{ asset('storage/' . $field->gambar) }}"
-                                     alt="Gambar {{ $field->nama_lapangan }}">
+                                <img
+                                    src="{{ route('field.image', ['filename' => basename($field->gambar)]) }}"
+                                    alt="Gambar {{ $field->nama_lapangan }}"
+                                >
                             @else
                                 Tidak ada gambar
                             @endif
