@@ -198,7 +198,7 @@
 
                 @if($field->gambar)
                     <img
-                        src="{{ asset('storage/' . $field->gambar) }}"
+                        src="{{ route('field.image', ['filename' => basename($field->gambar)]) }}"
                         alt="{{ $field->nama_lapangan }}"
                     >
                 @else

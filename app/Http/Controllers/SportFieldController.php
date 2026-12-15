@@ -112,7 +112,9 @@ class SportFieldController extends Controller
         $pdf->SetAutoPageBreak(true, 15);
 
         $pdf->AddPage();
-        $pdf->SetFont('helvetica', '', 10);
+
+        // Menggunakan font DejaVu Sans
+        $pdf->SetFont('dejavusans', '', 10);
 
         $html = '
         <h2 align="center">LAPORAN DATA LAPANGAN OLAHRAGA</h2>
@@ -135,10 +137,10 @@ class SportFieldController extends Controller
             <tr>
                 <td>'.$no++.'</td>
                 <td>'.$field->id.'</td>
-                <td>'.htmlspecialchars($field->nama_lapangan).'</td>
-                <td>'.htmlspecialchars($field->jenis).'</td>
-                <td>'.htmlspecialchars($field->lokasi).'</td>
-                <td>'.htmlspecialchars($field->kondisi).'</td>
+                <td>'.htmlspecialchars($field->nama_lapangan, ENT_QUOTES, 'UTF-8').'</td>
+                <td>'.htmlspecialchars($field->jenis, ENT_QUOTES, 'UTF-8').'</td>
+                <td>'.htmlspecialchars($field->lokasi, ENT_QUOTES, 'UTF-8').'</td>
+                <td>'.htmlspecialchars($field->kondisi, ENT_QUOTES, 'UTF-8').'</td>
             </tr>';
         }
 
@@ -147,6 +149,7 @@ class SportFieldController extends Controller
         $pdf->writeHTML($html, true, false, true, false, '');
 
         $pdf->Output('laporan-lapangan-olahraga.pdf', 'D');
+        exit;
     }
 
     // Export satu data lapangan PDF
@@ -164,7 +167,9 @@ class SportFieldController extends Controller
         $pdf->SetAutoPageBreak(true, 15);
 
         $pdf->AddPage();
-        $pdf->SetFont('helvetica', '', 11);
+
+        // Menggunakan font DejaVu Sans
+        $pdf->SetFont('dejavusans', '', 11);
 
         $html = '
         <h2 align="center">DETAIL DATA LAPANGAN OLAHRAGA</h2>
@@ -177,19 +182,19 @@ class SportFieldController extends Controller
             </tr>
             <tr>
                 <td><b>Nama Lapangan</b></td>
-                <td>'.htmlspecialchars($sportField->nama_lapangan).'</td>
+                <td>'.htmlspecialchars($sportField->nama_lapangan, ENT_QUOTES, 'UTF-8').'</td>
             </tr>
             <tr>
                 <td><b>Jenis</b></td>
-                <td>'.htmlspecialchars($sportField->jenis).'</td>
+                <td>'.htmlspecialchars($sportField->jenis, ENT_QUOTES, 'UTF-8').'</td>
             </tr>
             <tr>
                 <td><b>Lokasi</b></td>
-                <td>'.htmlspecialchars($sportField->lokasi).'</td>
+                <td>'.htmlspecialchars($sportField->lokasi, ENT_QUOTES, 'UTF-8').'</td>
             </tr>
             <tr>
                 <td><b>Kondisi</b></td>
-                <td>'.htmlspecialchars($sportField->kondisi).'</td>
+                <td>'.htmlspecialchars($sportField->kondisi, ENT_QUOTES, 'UTF-8').'</td>
             </tr>
         </table>';
 
@@ -199,5 +204,6 @@ class SportFieldController extends Controller
             'laporan-lapangan-'.$sportField->id.'.pdf',
             'D'
         );
+        exit;
     }
 }
